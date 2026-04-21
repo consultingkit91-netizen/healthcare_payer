@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>US Healthcare Payer | AI Use Case</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a1f3d;
+    --paper: #eaf0f8;
+    --cream: #d6e2f0;
+    --accent: #0f3d7a;
+    --accent2: #0a5a7c;
+    --gold: #1d5fa8;
+    --muted: #3d5a7a;
+    --border: #a0bcd8;
+    --agentic: #0f3d7a;
+    --genai: #4338ca;
+    --analytics: #0a5a7c;
+    --human: #92400e;
+    --step-w: 100%;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #060f1e 0%, #0a1f3d 50%, #0f3260 100%);
+    color: var(--paper);
+    padding: 48px 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 40%;
+    width: 200px; height: 200px;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .header-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 44px);
+    font-weight: 700;
+    line-height: 1.15;
+    max-width: 720px;
+    margin-bottom: 18px;
+  }
+  header p.subtitle {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(245,242,236,0.7);
+    max-width: 640px;
+    line-height: 1.7;
+  }
+  .header-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: rgba(245,242,236,0.6);
+    letter-spacing: 1px;
+  }
+  .meta-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  /* ── AI LEGEND ── */
+  .legend-bar {
+    background: #c8d9ed;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 60px;
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .legend-label {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-right: 4px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 56px 40px 80px;
+  }
+
+  /* ── PROBLEM STATEMENT ── */
+  .problem-box {
+    border-left: 3px solid var(--accent);
+    padding: 24px 28px;
+    background: #dae6f5;
+    margin-bottom: 52px;
+    border-radius: 0 8px 8px 0;
+  }
+  .problem-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .problem-box p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink);
+  }
+  .stat-row {
+    display: flex;
+    gap: 24px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .stat-chip {
+    background: #0a1f3d;
+    color: #c8d9ed;
+    border-radius: 4px;
+    padding: 8px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+  }
+  .stat-chip span {
+    font-size: 18px;
+    font-weight: 600;
+    color: #7eb3e0;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* ── WORKFLOW SECTION TITLE ── */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 36px;
+  }
+
+  /* ── STEP CARDS ── */
+  .steps-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .step-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    background: #fff;
+    transition: box-shadow 0.25s ease;
+  }
+  .step-card:hover {
+    box-shadow: 0 4px 24px rgba(14,17,23,0.08);
+  }
+  .step-card.open {
+    box-shadow: 0 6px 32px rgba(14,17,23,0.12);
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    padding: 20px 24px;
+    cursor: pointer;
+    user-select: none;
+    gap: 18px;
+    transition: background 0.2s;
+  }
+  .step-header:hover { background: #fafaf8; }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--border);
+    width: 38px;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .step-card.open .step-num {
+    color: var(--accent);
+  }
+
+  .step-meta {
+    flex: 1;
+  }
+  .step-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .step-tagline {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .step-badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    margin-right: 16px;
+  }
+  .badge {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    padding: 3px 9px;
+    border-radius: 3px;
+    text-transform: uppercase;
+  }
+  .badge-agentic { background: rgba(26,79,110,0.12); color: var(--agentic); }
+  .badge-genai   { background: rgba(92,45,138,0.12); color: var(--genai); }
+  .badge-analytics { background: rgba(26,110,79,0.12); color: var(--analytics); }
+  .badge-human   { background: rgba(200,64,27,0.12); color: var(--human); }
+
+  .chevron {
+    width: 20px; height: 20px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+    color: var(--muted);
+  }
+  .step-card.open .chevron { transform: rotate(180deg); }
+
+  /* ── STEP BODY ── */
+  .step-body {
+    display: none;
+    border-top: 1px solid var(--border);
+    animation: fadeIn 0.28s ease;
+  }
+  .step-card.open .step-body { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-body-inner {
+    padding: 28px 28px 28px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 720px) {
+    .step-body-inner { grid-template-columns: 1fr; padding: 20px; }
+    .legend-bar { padding: 14px 20px; }
+    header { padding: 36px 24px 32px; }
+    main { padding: 36px 20px 60px; }
+  }
+
+  /* ── CONTENT BLOCKS ── */
+  .content-block {
+    background: var(--paper);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .content-block.full { grid-column: 1 / -1; }
+
+  .block-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .block-body {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+  .block-body ul {
+    padding-left: 16px;
+  }
+  .block-body li {
+    margin-bottom: 6px;
+  }
+
+  /* ── BEFORE / AFTER ── */
+  .ba-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    grid-column: 1 / -1;
+  }
+  .ba-box {
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .ba-box.before {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+  }
+  .ba-box.after {
+    background: #dbeafe;
+    border: 1px solid #93c5fd;
+  }
+  .ba-box .ba-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ba-box.before .ba-label { color: #92400e; }
+  .ba-box.after .ba-label { color: var(--accent); }
+  .ba-box .ba-body {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  /* ── AI APPLICATION ── */
+  .ai-block {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ai-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  .ai-row-icon {
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .ai-row-icon.agentic { background: rgba(26,79,110,0.12); }
+  .ai-row-icon.genai   { background: rgba(92,45,138,0.12); }
+  .ai-row-icon.analytics { background: rgba(26,110,79,0.12); }
+  .ai-row-text { flex: 1; }
+  .ai-row-type {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 3px;
+  }
+  .ai-row-type.agentic { color: var(--agentic); }
+  .ai-row-type.genai   { color: var(--genai); }
+  .ai-row-type.analytics { color: var(--analytics); }
+  .ai-row-desc { font-size: 13px; line-height: 1.65; }
+
+  /* ── HUMAN BLOCK ── */
+  .human-block {
+    grid-column: 1 / -1;
+    background: #fefce8;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .human-icon {
+    width: 34px; height: 34px;
+    background: rgba(180,83,9,0.12);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .human-title {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--human);
+    margin-bottom: 4px;
+  }
+  .human-desc { font-size: 13px; line-height: 1.7; }
+
+  /* ── OUTCOME BAR ── */
+  .outcome-bar {
+    grid-column: 1 / -1;
+    background: #0a1f3d;
+    color: #c8d9ed;
+    border-radius: 8px;
+    padding: 16px 20px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .outcome-icon { font-size: 20px; }
+  .outcome-title {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #7eb3e0;
+    margin-bottom: 4px;
+  }
+  .outcome-desc { font-size: 13px; line-height: 1.6; color: rgba(200,217,237,0.9); }
+
+  /* ── KPI PILLS ── */
+  .kpi-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .kpi-pill {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: var(--accent);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--cream);
+    border-top: 1px solid var(--border);
+    padding: 28px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+  }
+  .footer-left { font-size: 12px; color: var(--muted); }
+  .footer-right { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-tag">AI Use Case · US Healthcare · Payer</div>
+  <h1>Proactive Member Retention &amp; Chronic Condition Re-engagement</h1>
+  <p class="subtitle">
+    A workflow that uses AI to identify high-risk members before they disengage, lapse in care, or escalate to costly emergency events — enabling the payer to intervene with personalized outreach and care coordination upstream of the crisis.
+  </p>
+  <div class="header-meta">
+    <div class="meta-pill"><div class="meta-dot"></div>Industry: US Healthcare Payer</div>
+    <div class="meta-pill"><div class="meta-dot"></div>Function: Care Management &amp; Member Experience</div>
+    <div class="meta-pill"><div class="meta-dot"></div>Audience: SVP / Client Advisory</div>
+    <div class="meta-pill"><div class="meta-dot"></div>Market Gap: Validated — No End-to-End Vendor Solution</div>
+  </div>
+</header>
+
+<!-- LEGEND -->
+<div class="legend-bar">
+  <span class="legend-label">AI Types:</span>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--agentic)"></div>Agentic AI</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--genai)"></div>Generative AI</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--analytics)"></div>Predictive Analytics</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--human)"></div>Human Intervention Required</div>
+</div>
+
+<!-- MAIN -->
+<main>
+
+  <!-- PROBLEM BOX -->
+  <div class="problem-box">
+    <h2>The Business Problem</h2>
+    <p>
+      US health payers lose billions annually when members with chronic conditions — diabetes, CHF, COPD, hypertension — silently disengage from care. They miss PCP follow-ups, stop refilling prescriptions, and avoid preventive screenings. The payer discovers this only when a $60,000 ER visit or inpatient admission occurs. Existing care management programs react to crises; they do not predict and prevent them. No vendor today connects predictive risk scoring → intent-to-disengage signals → personalized multi-channel intervention → outcome tracking in a single, governed workflow.
+    </p>
+    <div class="stat-row">
+      <div class="stat-chip"><span>$740B</span>Annual US admin spend</div>
+      <div class="stat-chip"><span>~3–5%</span>Members drive 50% of costs</div>
+      <div class="stat-chip"><span>↓ Stars</span>Missed HEDIS = lost revenue</div>
+      <div class="stat-chip"><span>14%</span>AI adoption in claims (gap)</div>
+    </div>
+  </div>
+
+  <div class="section-title">The AI-Augmented Workflow</div>
+  <p class="section-sub">Click any step to expand the full detail — AI application, before/after scenario, KPIs, human touchpoints, and step outcome.</p>
+
+  <!-- STEPS CONTAINER -->
+  <div class="steps-container">
+
+    <!-- ═══ STEP 1 ═══ -->
+    <div class="step-card" id="step1">
+      <div class="step-header" onclick="toggleStep('step1')">
+        <div class="step-num">01</div>
+        <div class="step-meta">
+          <div class="step-name">Member Risk Stratification &amp; Disengagement Signal Detection</div>
+          <div class="step-tagline">Continuously score every member for risk of care lapse and chronic condition deterioration</div>
+        </div>
+        <div class="step-badges">
+          <span class="badge badge-analytics">Predictive Analytics</span>
+          <span class="badge badge-agentic">Agentic AI</span>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="step-body">
+        <div class="step-body-inner">
+
+          <div class="ba-grid">
+            <div class="ba-box before">
+              <div class="ba-label">⚠ Before AI</div>
+              <div class="ba-body">Care managers manually review lists of members based on inbound calls or prior inpatient flags. Risk scoring done quarterly via static HCC (Hierarchical Condition Category) models. Disengagement goes undetected until a missed quality measure appears months later. High false-positive rate wastes outreach resources.</div>
+            </div>
+            <div class="ba-box after">
+              <div class="ba-label">✦ After AI</div>
+              <div class="ba-body">Predictive models run continuously across claims, pharmacy, lab, and SDOH data. An agentic layer monitors real-time behavioral signals — pharmacy refill gaps, lapsed PCP scheduling, missing lab orders — and flags members whose risk trajectory is worsening before any event occurs.</div>
+            </div>
+          </div>
+
+          <div class="ai-block">
+            <div class="block-label">AI Applications</div>
+            <div class="ai-row">
+              <div class="ai-row-icon analytics">📊</div>
+              <div class="ai-row-text">
+                <div class="ai-row-type analytics">Predictive Analytics</div>
+                <div class="ai-row-desc">ML model trained on 3–5 years of claims, pharmacy, lab, ADT, and SDOH data. Generates a dynamic risk score per member updated weekly. Predicts probability of ED visit, inpatient admission, or quality measure failure in the next 90 days.</div>
+              </div>
+            </div>
+            <div class="ai-row">
+              <div class="ai-row-icon agentic">🤖</div>
+              <div class="ai-row-text">
+                <div class="ai-row-type agentic">Agentic AI</div>
+                <div class="ai-row-desc">An autonomous agent continuously monitors pharmacy refill data feeds, appointment scheduling systems, and lab order APIs. When a diabetic member's metformin refill is 14+ days overdue, or a CHF member misses their BNP lab, the agent raises a disengagement alert without waiting for a human to notice.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="human-block">
+            <div class="human-icon">🧑‍⚕️</div>
+            <div>
+              <div class="human-title">Human Intervention Required</div>
+              <div class="human-desc">A clinical informaticist or care management team lead must validate model accuracy quarterly, audit for demographic bias (the model must not under-flag members from lower-income ZIP codes), and approve threshold changes for what constitutes a "disengagement alert." AI cannot self-calibrate its own bias without clinical oversight.</div>
+            </div>
+          </div>
+
+          <div class="content-block full">
+            <div class="block-label">KPIs to Measure Outcome</div>
+            <div class="kpi-pills">
+              <div class="kpi-pill">Risk Score Accuracy (AUC ≥ 0.82)</div>
+              <div class="kpi-pill">Alert False Positive Rate (&lt; 20%)</div>
+              <div class="kpi-pill">Members Flagged Per Care Manager (volume)</div>
+              <div class="kpi-pill">Avg Days to Flag Before Event</div>
+              <div class="kpi-pill">Demographic Parity Score</div>
+            </div>
+          </div>
+
+          <div class="outcome-bar">
+            <div class="outcome-icon">✅</div>
+            <div>
+              <div class="outcome-title">Step Outcome</div>
+              <div class="outcome-desc">A continuously refreshed, prioritized member risk registry — every at-risk member ranked by urgency, condition, and disengagement signal — replaces the static, reactive spreadsheet. Care managers now have a live "early warning dashboard" instead of a lagging claims report.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ STEP 2 ═══ -->
+    <div class="step-card" id="step2">
+      <div class="step-header" onclick="toggleStep('step2')">
+        <div class="step-num">02</div>
+        <div class="step-meta">
+          <div class="step-name">Member Preference Profiling &amp; Channel Determination</div>
+          <div class="step-tagline">Determine how, when, and in what language to reach each member for maximum engagement</div>
+        </div>
+        <div class="step-badges">
+          <span class="badge badge-genai">Gen AI</span>
+          <span class="badge badge-analytics">Predictive Analytics</span>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="step-body">
+        <div class="step-body-inner">
+
+          <div class="ba-grid">
+            <div class="ba-box before">
+              <div class="ba-label">⚠ Before AI</div>
+              <div class="ba-body">One-size-fits-all outreach: bulk mailers sent to all flagged members, same English-language letter, same time of day. Call center agents follow a rigid script. Members who prefer text get a phone call; Spanish-speaking members receive English letters. Engagement rates remain below 12%.</div>
+            </div>
+            <div class="ba-box after">
+              <div class="ba-label">✦ After AI</div>
+              <div class="ba-body">The system builds a behavioral profile per member — preferred channel (SMS, app push, phone, mail), language, best time-of-day, past response history. Gen AI tailors the message to the individual's condition, health literacy level, and cultural context. Engagement rates lift to 35–45%.</div>
+            </div>
+          </div>
+
+          <div class="ai-block">
+            <div class="block-label">AI Applications</div>
+            <div class="ai-row">
+              <div class="ai-row-icon analytics">📊</div>
+              <div class="ai-row-text">
+                <div class="ai-row-type analytics">Predictive Analytics</div>
+                <div class="ai-row-desc">A next-best-action model scores each member across channel, timing, and message type. Trained on historical outreach response data: which members responded to SMS vs. phone calls, what time they engaged, and which content led to a scheduled appointment.</div>
+              </div>
+            </div>
+            <div class="ai-row">
+              <div class="ai-row-icon genai">✨</div>
+              <div class="ai-row-text">
+                <div class="ai-row-type genai">Generative AI</div>
+                <div class="ai-row-desc">LLM generates personalized, plain-language outreach messages in the member's preferred language. For a diabetic member, the message references their specific gap (e.g., "Your last A1C check was 9 months ago") rather than a generic reminder. Tone is calibrated for health literacy level (6th grade vs. 10th grade).</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="human-block">
+            <div class="human-icon">🧑‍⚕️</div>
+            <div>
+              <div class="human-title">Human Intervention Required</div>
+              <div class="human-desc">All Gen AI-generated message templates must be reviewed and approved by a licensed health communicator or clinical editor before deployment. Messages involving mental health, substance use, or sensitive diagnoses require mandatory human review — AI cannot self-certify clinical appropriateness or HIPAA compliance of personalized messaging.</div>
+            </div>
+          </div>
+
+          <div class="content-block full">
+            <div class="block-label">KPIs to Measure Outcome</div>
+            <div class="kpi-pills">
+              <div class="kpi-pill">Outreach Open / Response Rate (%)</div>
+              <div class="kpi-pill">Channel Accuracy (right channel used)</div>
+              <div class="kpi-pill">Language Match Rate</div>
+              <div class="kpi-pill">Appointment Scheduled Post-Outreach (%)</div>
+              <div class="kpi-pill">Message Readability Score</div>
+            </div>
+          </div>
+
+          <div class="outcome-bar">
+            <div class="outcome-icon">✅</div>
+            <div>
+              <div class="outcome-title">Step Outcome</div>
+              <div class="outcome-desc">Each flagged member has a personalized outreach plan — the right channel, message, language, and timing — queued and ready to deploy. The payer now communicates like a concierge health partner, not a bulk mailer, significantly increasing the probability that the member will act on the outreach.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ STEP 3 ═══ -->
+    <div class="step-card" id="step3">
+      <div class="step-header" onclick="toggleStep('step3')">
+        <div class="step-num">03</div>
+        <div class="step-meta">
+          <div class="step-name">Agentic Multi-Channel Outreach &amp; Conversation Orchestration</div>
+          <div class="step-tagline">Autonomously execute outreach across channels and handle member responses in real time</div>
+        </div>
+        <div class="step-badges">
+          <span class="badge badge-agentic">Agentic AI</span>
+          <span class="badge badge-genai">Gen AI</span>
+          <span class="badge badge-human">Human Required</span>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="step-body">
+        <div class="step-body-inner">
+
+          <div class="ba-grid">
+            <div class="ba-box before">
+              <div class="ba-label">⚠ Before AI</div>
+              <div class="ba-body">Call center agents manually work through a list, leaving voicemails that go unreturned. If a member replies to a text, no one sees it for days. Follow-up depends on which agent is available. The experience is inconsistent, slow, and frustrating for the member. 60–70% of outreach attempts yield no response.</div>
+            </div>
+            <div class="ba-box after">
+              <div class="ba-label">✦ After AI</div>
+              <div class="ba-body">An AI agent sends the approved outreach, monitors for replies 24/7, and handles first-level responses autonomously — answering benefit questions, scheduling PCP appointments, connecting to pharmacy for refills. The agent escalates to a human care manager only when clinical judgment, emotional distress, or a complex situation is detected.</div>
+            </div>
+          </div>
+
+          <div class="ai-block">
+            <div class="block-label">AI Applications</div>
+            <div class="ai-row">
+              <div class="ai-row-icon agentic">🤖</div>
+              <div class="ai-row-text">
+                <div class="ai-row-type agentic">Agentic AI</div>
+                <div class="ai-row-desc">An outreach orchestration agent sequences communications across SMS, member portal, IVR, and email. It tracks delivery status, detects non-response, and automatically re-attempts via a different channel after 48 hours. The agent maintains conversation state so the member is never asked to repeat themselves across channels.</div>
+              </div>
+            </div>
+            <div class="ai-row">
+              <div class="ai-row-icon genai">✨</div>
+              <div class="ai-row-text">
+                <div class="ai-row-type genai">Generative AI</div>
+                <div class="ai-row-desc">Conversational AI handles inbound member responses — scheduling appointments, explaining benefits, answering medication questions — in natural language, in the member's preferred language, at any hour. Responses are generated within guardrails defined by clinical and compliance reviewers.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="human-block">
+            <div class="human-icon">🧑‍⚕️</div>
+            <div>
+              <div class="human-title">Human Intervention Required — Critical Escalation Points</div>
+              <div class="human-desc">
+                The AI agent must hand off to a licensed care manager when: (1) a member expresses suicidal ideation, domestic violence, or severe emotional distress; (2) a clinical question exceeds the agent's defined scope (e.g., medication dosage advice); (3) the member explicitly requests to speak with a person; (4) the member has 3+ unresolved barriers to care (e.g., transportation + food insecurity + job loss). These escalations cannot be delegated to AI under CMS regulations and NCQA care management standards.
+              </div>
+            </div>
+          </div>
+
+          <div class="content-block full">
+            <div class="block-label">KPIs to Measure Outcome</div>
+            <div class="kpi-pills">
+              <div class="kpi-pill">Outreach-to-Engagement Rate (%)</div>
+              <div class="kpi-pill">Avg Time to First Member Response</div>
+              <div class="kpi-pill">Appointments Scheduled via AI Agent (%)</div>
+              <div class="kpi-pill">Escalation Rate to Human CM</div>
+              <div class="kpi-pill">Member Satisfaction (post-interaction CSAT)</div>
+              <div class="kpi-pill">Channel Re-attempt Success Rate</div>
+            </div>
+          </div>
+
+          <div class="outcome-bar">
+            <div class="outcome-icon">✅</div>
+            <div>
+              <div class="outcome-title">Step Outcome</div>
+              <div class="outcome-desc">Engaged members have a scheduled next care action — a PCP visit, lab order, or prescription refill — confirmed and logged in the care management system. The AI agent has resolved routine interactions autonomously; human care managers receive only cases that genuinely require clinical judgment, reducing their workload by an estimated 40–60%.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ STEP 4 ═══ -->
+    <div class="step-card" id="step4">
+      <div class="step-header" onclick="toggleStep('step4')">
+        <div class="step-num">04</div>
+        <div class="step-meta">
+          <div class="step-name">Care Gap Closure &amp; HEDIS / Star Measure Coordination</div>
+          <div class="step-tagline">Translate member engagement into closed quality measures that directly impact plan revenue</div>
+        </div>
+        <div class="step-badges">
+          <span class="badge badge-agentic">Agentic AI</span>
+          <span class="badge badge-analytics">Predictive Analytics</span>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="step-body">
+        <div class="step-body-inner">
+
+          <div class="ba-grid">
+            <div class="ba-box before">
+              <div class="ba-label">⚠ Before AI</div>
+              <div class="ba-body">Quality teams pull HEDIS reports in Q3 and scramble to close gaps before the measurement period ends. Providers are faxed long lists of members with care gaps. Results are inconsistent — some providers act, most don't. The payer has no real-time view of which gaps are closing and which are not. Star Rating improvements are unpredictable.</div>
+            </div>
+            <div class="ba-box after">
+              <div class="ba-label">✦ After AI</div>
+              <div class="ba-body">The agentic layer maintains a live HEDIS gap registry per member, tied to the outreach workflow. When a member schedules a PCP visit, the agent automatically sends the provider a pre-visit summary of open quality measures (e.g., "Member is due for diabetic eye exam and nephropathy screening"). Post-visit, the agent retrieves results and updates the gap status within 24 hours.</div>
+            </div>
+          </div>
+
+          <div class="ai-block">
+            <div class="block-label">AI Applications</div>
+            <div class="ai-row">
+              <div class="ai-row-icon agentic">🤖</div>
+              <div class="ai-row-text">
+                <div class="ai-row-type agentic">Agentic AI</div>
+                <div class="ai-row-desc">Agentic workflow connects the payer's care management system to provider EHRs via FHIR APIs. The agent automatically retrieves lab results, visit summaries, and imaging reports post-encounter. It reconciles them against open HEDIS measures and marks gaps closed — no manual abstraction needed by the quality team.</div>
+              </div>
+            </div>
+            <div class="ai-row">
+              <div class="ai-row-icon analytics">📊</div>
+              <div class="ai-row-text">
+                <div class="ai-row-type analytics">Predictive Analytics</div>
+                <div class="ai-row-desc">A gap-closure probability model ranks which open measures are most likely to be closed given the current intervention trajectory. This allows the quality team to focus remaining human effort on the measures at the margin — those that will tip the plan's Star Rating from 3.5 to 4.0 stars, unlocking significant CMS bonus revenue.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="human-block">
+            <div class="human-icon">🧑‍⚕️</div>
+            <div>
+              <div class="human-title">Human Intervention Required</div>
+              <div class="human-desc">FHIR API data retrieval can surface incomplete or ambiguous clinical documentation. A quality nurse abstractor must review any record where the AI cannot definitively determine if a measure was met (e.g., a lab result is present but the clinical context is unclear). Additionally, provider disputes about AI-generated pre-visit summaries require a clinical relationship manager to resolve — this cannot be automated under NCQA standards.</div>
+            </div>
+          </div>
+
+          <div class="content-block full">
+            <div class="block-label">KPIs to Measure Outcome</div>
+            <div class="kpi-pills">
+              <div class="kpi-pill">HEDIS Gap Closure Rate (%)</div>
+              <div class="kpi-pill">Real-Time Gap Registry Accuracy</div>
+              <div class="kpi-pill">Post-Visit Data Retrieval TAT (hrs)</div>
+              <div class="kpi-pill">Star Rating (Half-Star Improvement)</div>
+              <div class="kpi-pill">Quality Bonus Revenue Captured ($)</div>
+              <div class="kpi-pill">Manual Abstraction Volume Reduction (%)</div>
+            </div>
+          </div>
+
+          <div class="outcome-bar">
+            <div class="outcome-icon">✅</div>
+            <div>
+              <div class="outcome-title">Step Outcome</div>
+              <div class="outcome-desc">A live, self-updating HEDIS measure dashboard showing real-time gap closure progress — replacing the quarterly snapshot with a daily view. The quality team can now manage to their Star Rating target proactively throughout the year. A half-star improvement in a Medicare Advantage plan can be worth $500M–$1B in CMS quality bonus payments annually.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ STEP 5 ═══ -->
+    <div class="step-card" id="step5">
+      <div class="step-header" onclick="toggleStep('step5')">
+        <div class="step-num">05</div>
+        <div class="step-meta">
+          <div class="step-name">Outcomes Monitoring, Feedback Loop &amp; Model Retraining</div>
+          <div class="step-tagline">Continuously measure clinical and financial outcomes and refine every AI model in the workflow</div>
+        </div>
+        <div class="step-badges">
+          <span class="badge badge-analytics">Predictive Analytics</span>
+          <span class="badge badge-genai">Gen AI</span>
+          <span class="badge badge-human">Human Required</span>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="step-body">
+        <div class="step-body-inner">
+
+          <div class="ba-grid">
+            <div class="ba-box before">
+              <div class="ba-label">⚠ Before AI</div>
+              <div class="ba-body">Program effectiveness is measured annually by a vendor report. By the time results are reviewed, the care management team has already repeated the same ineffective interventions for another year. There is no mechanism to learn which outreach messages worked, which channels failed, or which member segments were systematically missed. The program is a black box.</div>
+            </div>
+            <div class="ba-box after">
+              <div class="ba-label">✦ After AI</div>
+              <div class="ba-body">Every member interaction — responded, ignored, escalated, appointment kept or missed — feeds back into the system. A/B results from outreach experiments are automatically analyzed. The risk model, next-best-action model, and Gen AI message templates are retrained on a rolling basis, improving accuracy continuously. Payer leadership has a real-time outcome dashboard with clinical and financial metrics.</div>
+            </div>
+          </div>
+
+          <div class="ai-block">
+            <div class="block-label">AI Applications</div>
+            <div class="ai-row">
+              <div class="ai-row-icon analytics">📊</div>
+              <div class="ai-row-text">
+                <div class="ai-row-type analytics">Predictive Analytics</div>
+                <div class="ai-row-desc">Causal inference models measure the true incremental impact of the intervention — separating members who would have re-engaged on their own from those who did so because of the outreach. This prevents the common error of claiming credit for natural recovery. MLR (Medical Loss Ratio) impact is tracked per cohort.</div>
+              </div>
+            </div>
+            <div class="ai-row">
+              <div class="ai-row-icon genai">✨</div>
+              <div class="ai-row-text">
+                <div class="ai-row-type genai">Generative AI</div>
+                <div class="ai-row-desc">A Gen AI layer synthesizes program performance into an executive narrative — automatically generating weekly program summaries for care management leadership, surfacing which cohorts are underperforming, and drafting recommended adjustments for human review. Replaces the manual PowerPoint build that takes analysts 2–3 days per cycle.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="human-block">
+            <div class="human-icon">🧑‍⚕️</div>
+            <div>
+              <div class="human-title">Human Intervention Required — Governance &amp; Final Authority</div>
+              <div class="human-desc">
+                Model retraining cannot be deployed to production without sign-off from the Chief Medical Officer or designee. CMS regulations (and emerging state AI laws in CO, TX, MD, AZ) require that any AI system affecting benefit determinations be subject to human governance review before updates go live. A model governance committee — with clinical, compliance, IT, and equity representatives — must review all model changes quarterly. AI cannot approve its own updates in regulated payer environments.
+              </div>
+            </div>
+          </div>
+
+          <div class="content-block full">
+            <div class="block-label">KPIs to Measure Outcome</div>
+            <div class="kpi-pills">
+              <div class="kpi-pill">Avoidable ED Visits Prevented (%)</div>
+              <div class="kpi-pill">Avoidable Inpatient Admissions (%)</div>
+              <div class="kpi-pill">MLR Impact (Savings per Member)</div>
+              <div class="kpi-pill">Member Retention Rate (YoY)</div>
+              <div class="kpi-pill">Model Drift Detection Rate</div>
+              <div class="kpi-pill">Program ROI (3:1 target)</div>
+              <div class="kpi-pill">Care Manager Productivity (cases/FTE)</div>
+            </div>
+          </div>
+
+          <div class="outcome-bar">
+            <div class="outcome-icon">✅</div>
+            <div>
+              <div class="outcome-title">Step Outcome</div>
+              <div class="outcome-desc">A self-improving, governed AI program that gets measurably better every quarter. The payer can demonstrate to CMS, the Board, and clients a documented reduction in avoidable utilization, an improvement in Star Ratings, and a positive MLR impact — with full audit trails satisfying federal and state regulatory requirements. This is the business case that closes the client conversation.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end steps -->
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">US Healthcare Payer · AI Use Case Compendium · Prepared by Business Analyst / Consultant</div>
+  <div class="footer-right">INDUSTRY: HEALTHCARE &nbsp;|&nbsp; SUB-INDUSTRY: PAYER &nbsp;|&nbsp; VERSION 1.0</div>
+</footer>
+
+<script>
+  function toggleStep(id) {
+    const card = document.getElementById(id);
+    const isOpen = card.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.step-card').forEach(c => c.classList.remove('open'));
+    // Toggle clicked
+    if (!isOpen) card.classList.add('open');
+  }
+</script>
+</body>
+</html>
